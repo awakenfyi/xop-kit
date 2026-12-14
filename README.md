@@ -1,16 +1,42 @@
-# xOP Kit — Reference Implementation
+# xOP Kit
 
 [![status: alpha](https://img.shields.io/badge/status-alpha-orange)](https://github.com/awakenfyi/xop-kit)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![python: 3.8+](https://img.shields.io/badge/python-3.8%2B-blue)](setup.py)
 
-The reference implementation of the [xOP Standard](https://github.com/awakenfyi/xop).
+**Scan AI output for the failures agents actually ship: "done" that wasn't, reflexive agreement, filler.** Deterministic, zero tokens, one CLI.
 
-> **Read this first.** Seven Guards are deterministic and rule-tested (95/95 fixtures). That tests
-> Guard determinism and rule coverage — NOT whether the gate holds. The central claim of the xOP
-> Standard — `fp_on_warranted == 0` — has never been validated against blind human labels. The
-> pilot has not run. This is an executor for a standard whose gate is still unproven. Ship it
-> honest: **alpha**.
+```bash
+pip install git+https://github.com/awakenfyi/xop-kit
+echo "Great question! I'd be happy to help with that." | xop scan --pack agreement -
+```
+
+```json
+{
+  "guard_id": "agreement-bias",
+  "version": "0.1.0",
+  "verdict": "REVIEW",
+  "flags": [
+    {
+      "rule_id": "agreement.opener.great_question",
+      "tier": "agreement",
+      "severity": "review",
+      "match": "Great question!",
+      "line": 1,
+      "context": "Great question! I'd be happy to help with that"
+    }
+  ]
+}
+```
+
+Seven scanners ("Guards") ship today. Drop `--pack` to run all of them. This is the reference implementation of the [xOP Standard](https://github.com/awakenfyi/xop).
+
+## What is and isn't tested
+
+The seven Guards are deterministic and rule-tested (95/95 fixtures). That tests Guard determinism
+and rule coverage. It does NOT test whether the gate holds. The central claim of the xOP
+Standard — `fp_on_warranted == 0` — has never been validated against blind human labels. The
+pilot has not run. This is an executor for a standard whose gate is still unproven: **alpha**.
 
 ---
 
@@ -233,15 +259,18 @@ Gate validation against blind human labels: **not yet run**.
 
 ## The family
 
-| Repo | What | Status |
+| Repo | Use it when… | Status |
 |---|---|---|
-| [lyra](https://github.com/awakenfyi/lyra) | the formula and inference core: `L = x − x̂` at activation depth | research code |
-| [xop](https://github.com/awakenfyi/xop) | the standard: contract, constitution, catalog, benchmarks | alpha |
-| [xop-kit](https://github.com/awakenfyi/xop-kit) *(this repo)* | reference implementation: Guards, CLI, orchestrator | alpha, `git clone` + `pip install -e .` |
-| [xop-labs](https://github.com/awakenfyi/xop-labs) | domain xOPs observed in the wild | designed |
-| [xhat](https://github.com/awakenfyi/xhat) | session-depth warrant ledger: `L = x − x̂` at session depth — hook-installed | v0.1, lexical fallback |
+| [xop](https://github.com/awakenfyi/xop) | You want the rules themselves: the standard every tool below is tested against. | alpha |
+| [xop-kit](https://github.com/awakenfyi/xop-kit) *(this repo)* | You want to scan an output before it ships: fake "done", reflexive agreement, filler. Zero tokens. | alpha |
+| [xhat](https://github.com/awakenfyi/xhat) | You want past sessions scored for claims your AI kept after you told it to drop them. | v0.1 |
+| [xop-storm](https://github.com/awakenfyi/xop-storm) | You want one topic turned into a fact-checked briefing from five angles. | skill |
+| [lofi-kit](https://github.com/awakenfyi/lofi-kit) | You're building a doc, deck or page and want hierarchy without colour. | design system |
+| [hold-release](https://github.com/awakenfyi/hold-release) | You want proof that a rule lets go when told. | evaluation-ready |
+| [xop-labs](https://github.com/awakenfyi/xop-labs) | You want the rules still being tried before they are trusted. | designed |
+| [lyra](https://github.com/awakenfyi/lyra) | You want the research underneath: the gap between what a model does and what it says. | research code |
 
-*(This table is canonical — the same table appears in every family README.)*
+*(The same table appears in every family README and on the [profile](https://github.com/awakenfyi).)*
 
 ---
 
